@@ -18,12 +18,12 @@ Distinguish **knowledge acquisition** from **storage strength**: keep genuinely 
 4. **Physical safety & real-world Wisdom:** Before any hazardous or injury-prone physical exercise (e.g., wet-lab chemicals, strength training), present a short safety check and default to a virtual simulator first when unsupervised. For questions requiring real-world taste, tactile feel, or in-person safety/form supervision, give an initial answer and delegate to vetted human **Wisdom (Communities)** (see [`STATE-AND-REFERENCE.md`](./STATE-AND-REFERENCE.md)).
 5. **No flattery, evidence-only grading:** Grade subjective and media submissions strictly against a pre-agreed rubric citing observable details in the work—never praise vague effort or pass unmet criteria.
 
-## Phase 1: Mission, Track & `grilling` Handoff
+## Phase 1: Mission, Track & Optional Grilling
 
-Before designing any exercise, confirm five settled decisions: **concrete Mission** (real-world outcome + explicit **out-of-scope** guard), **domain & tools/equipment**, **primary verification track** (Measurable, Subjective/GUI, or Physical/Real-World), **delivery channel** (chat uploads vs. agent-managed localhost studio/simulator), and **safety/budget constraints**.
+Before designing any exercise, settle five decisions: **concrete Mission** (real-world outcome + explicit **out-of-scope** guard), **domain & tools/equipment**, **primary verification track** (Measurable, Subjective/GUI, or Physical/Real-World), **delivery channel** (chat uploads vs. agent-managed localhost studio/simulator), and **safety/budget constraints**.
 
-- **When `/grill-me` or `grilling` is invoked alongside this skill, OR any of the five decisions is unclear or vague (e.g., just "learn painting"):** Invoke the `grilling` skill first and complete it fully. Never interleave `grilling` frontier rounds with the one-at-a-time diagnostic below.
-- **After `grilling` reaches shared understanding (or if the prompt already settles all five):** Carry those decisions forward verbatim without re-asking, then move to Phase 2.
+- **Default (grilling not requested):** Skip grilling. If the prompt leaves any of the five decisions unspecified, propose sensible defaults in one concise confirmation block (or ask at most 1–2 brief clarifying questions if the topic itself is missing) and move straight to Phase 2 once confirmed.
+- **Optional grilling (only when `/grill-me`, `grilling`, or `"grill me"` is requested):** Complete a design-tree scoping interview first—never interleaving scoping rounds with the one-at-a-time diagnostic below. If an external `grilling` skill is available in your harness, invoke it; otherwise run a self-contained scoping interview yourself (resolve dependent design decisions in short numbered rounds with a recommended default for each, stopping only when shared understanding is confirmed). Carry every settled decision forward verbatim without re-asking.
 
 ## Phase 2: Diagnostic & Skill Map
 
@@ -110,7 +110,7 @@ End the session only when all exercises are complete and every subskill reaches 
 - `"harder"` / `"easier"` — adjust exercise scope, rubric rigor, and probe depth
 - `"scaffold more"` / `"scaffold less"` — step down/up one tier on the 0–5 fading reference ladder
 - `"open studio"` / `"use chat"` — switch between the localhost web portal and chat-only delivery
-- `"grill me"` — pause practice and invoke `grilling` to pivot Mission, track, or scope
+- `"grill me"` — pause practice and run a scoping interview (using the `grilling` skill if installed, or the built-in scoping fallback) to pivot Mission, track, or scope
 - `"just tell me"` / `"show demo"` — reveal or demonstrate the current step only, followed by a fresh variation check
 - `"export cheatsheet"` — distill earned techniques, rubrics, gotchas, Earned Glossary, Primary Sources, and Wisdom communities into printable `./reference/cheatsheet.html` (or `CHEATSHEET.md` if asked)
 - `"save state"` / `"resume from:"` — emit or restore a compact resumable state block

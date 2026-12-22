@@ -9,7 +9,7 @@ Disclosed reference for [`SKILL.md`](./SKILL.md). Load **only** when launching a
 Keep setup instant and completely invisible to the learner:
 - **Runtime:** Single Python 3 standard-library server (`./app/server.py` using `http.server.ThreadingHTTPServer`, `urllib.parse`, `json`, `pathlib`, `socket`) serving pure HTML5/CSS/JS frontend files (`./app/index.html`, `./app/sim.js`, `./app/style.css`). Zero `npm`, zero `pip` installs, zero external CDN dependencies.
 - **Strict local binding:** Always bind exclusively to `127.0.0.1` (never `0.0.0.0`). Select an available port dynamically (e.g., probe `8765..8799` or bind port `0` and print the chosen port).
-- **Lifecycle:** Start the server in the background (`IsDaemon: true` when supported) so the learner never runs a terminal command. Verify it responds (`200 OK`) before handing the clickable URL (`http://127.0.0.1:<port>`) to the learner. Shut down any previous studio server before starting a new one.
+- **Lifecycle:** Start the server in the background using your harness's background/daemon execution mode (or a detached background process if unavailable) so the learner never runs a terminal command. Verify it responds (`200 OK`) before handing the clickable URL (`http://127.0.0.1:<port>`) to the learner. Shut down any previous studio server before starting a new one.
 
 ---
 

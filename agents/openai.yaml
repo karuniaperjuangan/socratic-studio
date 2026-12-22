@@ -1,0 +1,5 @@
+interface:
+  display_name: "Socratic Studio"
+  short_description: "Hands-on Socratic practice studio with auto-checks, rubrics, HTML5 simulators, and a 0-5 mastery map"
+policy:
+  allow_implicit_invocation: false

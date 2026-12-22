@@ -15,7 +15,7 @@ Part of a focused Socratic learning trio:
   - **Track C — Physical / Real-World:** pre-exercise safety check + **virtual-first HTML5 simulator** when hazardous or unsupervised (e.g., virtual titration lab), plus real-world execution via photo, video, audio, or measurement uploads.
 - **Adaptive delivery & agent-managed environment:** accepts quick text/media submissions right in chat, and automatically launches a zero-dependency Python stdlib `127.0.0.1` web portal (`./app/`) whenever an exercise benefits from an interactive virtual simulator or visual upload portal—handling all environment setup, adjustments, and out-of-scope technical fixes invisibly while saving submissions and telemetry into `./submissions/` for grading.
 - **0–5 Adaptive Fading References (zero leakage):** serves `0–1/5` unfamiliar-primitive cards as isolated, printable Tufte-style `./reference/eN-<slug>.html` files (never leaking `.socratic-studio.md` state or future exercises) → `2/5` verified external links only → `3/5` bare brief/rubric → `4–5/5` & spaced review cold retrieval.
-- **Strict mastery & Wisdom:** `grilling` / `/grill-me` Phase 1 handoff, 1-at-a-time anti-clue diagnostic, 0–5 ASCII skill map, 3-step hint ladder, mandatory Step C Socratic defense gate, interleaved spaced review, Earned Glossary, Decision-Grade Learning Records with supersession, and curated **Wisdom (Communities)** for real-world human feedback.
+- **Strict mastery, Wisdom & optional grilling:** starts cleanly with quick defaults unless you ask to be grilled first (composes with an installed `grilling` skill or runs a built-in scoping fallback); 1-at-a-time anti-clue diagnostic, 0–5 ASCII skill map, 3-step hint ladder, mandatory Step C Socratic defense gate, interleaved spaced review, Earned Glossary, Decision-Grade Learning Records with supersession, and curated **Wisdom (Communities)** for real-world human feedback.
 - **Printable cheat sheet:** `"export cheatsheet"` defaults to a printable Tufte-style `./reference/cheatsheet.html` (`CHEATSHEET.md` optional).
 
 ## Files
@@ -31,18 +31,23 @@ Part of a focused Socratic learning trio:
 npx skills add karuniaperjuangan/socratic-studio
 ```
 
-### Manual (Claude Code / `.agents` tools)
+### Manual (Antigravity, Claude Code, Codex, Cursor, OpenCode, Copilot)
 ```bash
+# Universal .agents location (auto-discovered by Antigravity, Codex, and .agents-compatible harnesses)
 git clone https://github.com/karuniaperjuangan/socratic-studio.git ~/.agents/skills/socratic-studio
+
 # Optional symlink for Claude Code
 ln -sfn ~/.agents/skills/socratic-studio ~/.claude/skills/socratic-studio
+
+# Optional symlink for Antigravity global config (if not using ~/.agents/skills)
+ln -sfn ~/.agents/skills/socratic-studio ~/.gemini/config/skills/socratic-studio
 ```
 
 ## Usage
 
-Invoke explicitly (model auto-invocation is disabled via `disable-model-invocation: true`):
-- `/socratic-studio <skill / craft / topic>`
-- Combine with `/grill-me` to lock down Mission, track, safety, and delivery channel first:
+Invoke explicitly (model auto-invocation is disabled via `disable-model-invocation: true` and `agents/openai.yaml`):
+- `/socratic-studio <skill / craft / topic>` *(starts cleanly with quick defaults — grilling skipped)*
+- Optional deep scoping first (works with or without an external `grilling` skill installed):
   - `/grill-me /socratic-studio watercolor value studies`
   - `/grill-me /socratic-studio acid-base titration fundamentals`
   - `/grill-me /socratic-studio Blender low-poly hard-surface modeling`
@@ -56,7 +61,7 @@ Invoke explicitly (model auto-invocation is disabled via `disable-model-invocati
 | `"harder"` / `"easier"` | Adjust exercise scope, rubric rigor, and probe depth |
 | `"scaffold more"` / `"scaffold less"` | Step down/up on the 0–5 fading reference ladder |
 | `"open studio"` / `"use chat"` | Switch between the localhost web portal and chat-only delivery |
-| `"grill me"` | Pause practice and invoke `grilling` to pivot Mission, track, or scope |
+| `"grill me"` | Pause practice and run a scoping interview (via `grilling` if installed, or built-in fallback) to pivot Mission, track, or scope |
 | `"just tell me"` / `"show demo"` | Reveal or demonstrate the current step only, followed by a fresh variation check |
 | `"export cheatsheet"` | Distill earned techniques, rubrics, gotchas, glossary, sources, and communities into printable `./reference/cheatsheet.html` (or `CHEATSHEET.md` if asked) |
 | `"save state"` / `"resume from:"` | Emit or restore a compact resumable state block |
